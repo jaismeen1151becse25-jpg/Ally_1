@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ALLY - your money's best friend</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+
+    <nav class="nav" id="nav">
+        <a href="/" class="logo">
+            <img src="/logo.svg" alt="Ally logo">
+            <span>ALLY</span>
+        </a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+            <a href="#preview">Preview</a>
+        </div>
+        <div class="nav-actions">
+            <a href="/login.html" class="nav-login">Log in</a>
+            <a href="/login.html?mode=signup" class="btn btn-dark">Sign up &rarr;</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+
+        <div class="hero-text">
+            <span class="pill">&#10022; Built for students and first-time earners</span>
+            <h1>Meet <em>Ally</em>,<br>your money's<br>best <span class="rotator" id="rotator">friend</span></h1>
+            <p>Ally helps you track spending, set budgets, split bills with friends and save for the things you actually want. All in one calm, simple place.</p>
+            <div class="hero-buttons">
+                <a href="/login.html?mode=signup" class="btn btn-dark btn-big">Get started - it's free</a>
+                <a href="#features" class="btn btn-light btn-big">See what it does</a>
+            </div>
+            <div class="hero-stats">
+                <div><b data-count="9">0</b><span>tools in one app</span></div>
+                <div><b data-count="100" data-suffix="%">0</b><span>on your own machine</span></div>
+                <div><b data-count="0" data-prefix="&#8377;">0</b><span>hidden fees</span></div>
+            </div>
+        </div>
+
+        <div class="hero-art" id="heroArt">
+            <div class="float-card fc-balance">
+                <small>Balance this month</small>
+                <h3>&#8377;42,380</h3>
+                <div class="spark">
+                    <i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i>
+                    <i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:95%"></i>
+                </div>
+            </div>
+            <div class="float-card fc-goal">
+                <div class="ring" style="--p:68"><b>68%</b></div>
+                <div>
+                    <small>Savings goal</small>
+                    <strong>New laptop</strong>
+                </div>
+            </div>
+            <div class="float-card fc-bill">
+                <span class="bill-icon">&#128276;</span>
+                <div>
+                    <strong>Hostel rent</strong>
+                    <small>Due in 2 days</small>
+                </div>
+            </div>
+            <div class="float-card fc-split">
+                <small>Flat 302 roomies</small>
+                <strong>Meera owes you &#8377;1,050</strong>
+            </div>
+            <div class="big-coin">&#8377;</div>
+        </div>
+    </header>
+
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>Transactions</span><span>Budgets</span><span>Savings goals</span><span>Group splits</span>
+            <span>Lending</span><span>Subscriptions</span><span>Bill reminders</span>
+            <span>Challenges</span>
+            <span>Transactions</span><span>Budgets</span><span>Savings goals</span><span>Group splits</span>
+            <span>Lending</span><span>Subscriptions</span><span>Bill reminders</span>
+            <span>Challenges</span>
+        </div>
+    </div>
+
+    <section class="section" id="features">
+        <div class="section-head reveal">
+            <small>WHAT ALLY DOES</small>
+            <h2>Everything your money needs,<br>nothing it doesn't.</h2>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature reveal"><span>&#128176;</span><h3>Track every rupee</h3><p>Log income and expenses in seconds. Edit them later, see a spending report, and import or export CSV.</p></div>
+            <div class="feature reveal"><span>&#127919;</span><h3>Monthly budgets</h3><p>Give each category a limit, see if you are on pace to overspend, and copy last month's limits in one click.</p></div>
+            <div class="feature reveal"><span>&#127775;</span><h3>Savings goals</h3><p>Turn that laptop or trip into a target with a deadline, add money as you go and see what each month needs.</p></div>
+            <div class="feature reveal"><span>&#129534;</span><h3>Can I afford it?</h3><p>Pause before you buy. Ally tells you if it fits, how long you'd need to save, and can turn it into a goal.</p></div>
+            <div class="feature reveal"><span>&#129309;</span><h3>Group expenses</h3><p>Split rent and pizza with roommates. Ally works out who pays whom and records the payments.</p></div>
+            <div class="feature reveal"><span>&#128260;</span><h3>Lending and borrowing</h3><p>Remember who owes what, record part-repayments, extend due dates and see your net position.</p></div>
+            <div class="feature reveal"><span>&#128154;</span><h3>Financial health score</h3><p>Ally scores your month out of 100 from your savings rate, budgets and overdue bills.</p></div>
+            <div class="feature reveal"><span>&#128197;</span><h3>Subscriptions and bills</h3><p>See what renews this month, what each category costs, and set bills to repeat every month.</p></div>
+            <div class="feature reveal"><span>&#127942;</span><h3>Savings challenges</h3><p>Try the 30-day saver or a no-spend weekend, pause it when life happens, and see the daily target.</p></div>
+        </div>
+    </section>
+
+    <section class="section alt" id="how">
+        <div class="section-head reveal">
+            <small>HOW IT WORKS</small>
+            <h2>Three steps to a calmer wallet.</h2>
+        </div>
+        <div class="steps">
+            <div class="step reveal"><b>1</b><h3>Add what you spend</h3><p>Record income and expenses as they happen. It takes about ten seconds.</p></div>
+            <div class="step reveal"><b>2</b><h3>Set your limits</h3><p>Choose budgets and goals so Ally knows what matters to you.</p></div>
+            <div class="step reveal"><b>3</b><h3>Let Ally guide you</h3><p>Get a health score, spending insights and reminders that keep you on track.</p></div>
+        </div>
+    </section>
+
+    <section class="section" id="preview">
+        <div class="preview">
+            <div class="preview-text reveal">
+                <small>SEE THE BIG PICTURE</small>
+                <h2>Charts that actually make sense.</h2>
+                <p>Ally shows six months of income against spending, where your money goes by category, and a friendly health score that tells you how you're doing.</p>
+                <a href="/app.html" class="btn btn-dark btn-big">Try the dashboard &rarr;</a>
+            </div>
+
+            <div class="mock reveal">
+                <div class="mock-bars">
+                    <div class="pair"><i style="--h:55%"></i><i class="g" style="--h:40%"></i><span>Jun</span></div>
+                    <div class="pair"><i style="--h:60%"></i><i class="g" style="--h:48%"></i><span>Jul</span></div>
+                    <div class="pair"><i style="--h:50%"></i><i class="g" style="--h:62%"></i><span>Aug</span></div>
+                    <div class="pair"><i style="--h:72%"></i><i class="g" style="--h:44%"></i><span>Sep</span></div>
+                    <div class="pair"><i style="--h:66%"></i><i class="g" style="--h:52%"></i><span>Oct</span></div>
+                    <div class="pair"><i style="--h:85%"></i><i class="g" style="--h:46%"></i><span>Nov</span></div>
+                </div>
+                <div class="mock-budgets">
+                    <div><span>Food</span><div class="track"><i style="--w:78%"></i></div></div>
+                    <div><span>Travel</span><div class="track"><i style="--w:45%"></i></div></div>
+                    <div><span>Shopping</span><div class="track"><i style="--w:92%" class="warn"></i></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta reveal">
+        <img src="/logo.svg" alt="" class="cta-logo">
+        <h2>Ready to meet your money's ally?</h2>
+        <p>No sign-ups. No ads. Just you and your numbers.</p>
+        <a href="/app.html" class="btn btn-gold btn-big">Open Ally &rarr;</a>
+    </section>
+
+    <footer class="footer">
+        <div class="logo"><img src="/logo.svg" alt=""><span>ALLY</span></div>
+        <p>A Java + MySQL college project. Made to help people keep track of their finances.</p>
+    </footer>
+
+    <script src="/landing.js"></script>
+</body>
+</html>

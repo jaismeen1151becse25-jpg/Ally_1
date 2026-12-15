@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ALLY - Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3"></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+        if (localStorage.getItem('allyTheme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <a href="/" class="brand">
+        <img src="/logo.svg" alt="Ally logo">
+        <span>ALLY</span>
+    </a>
+
+    <nav>
+        <button data-page="overview" class="active"><i>🏠</i> Overview</button>
+
+        <p class="nav-label">YOUR MONEY</p>
+        <button data-page="transactions"><i>💸</i> Transactions</button>
+        <button data-page="budgets"><i>🎯</i> Budgets</button>
+
+        <p class="nav-label">SAVE &amp; PLAN</p>
+        <button data-page="goals"><i>🌟</i> Savings &amp; wishlist</button>
+        <button data-page="afford"><i>🧾</i> Can I afford it?</button>
+
+        <p class="nav-label">TOGETHER</p>
+        <button data-page="groups"><i>🤝</i> Group expenses</button>
+        <button data-page="lending"><i>🔄</i> Lending &amp; borrowing</button>
+
+        <p class="nav-label">STAY ON TRACK</p>
+        <button data-page="subscriptions"><i>📺</i> Subscriptions</button>
+        <button data-page="reminders"><i>🔔</i> Bill reminders</button>
+        <button data-page="challenges"><i>🏆</i> Savings challenges</button>
+
+    </nav>
+
+    <div class="side-user">
+        <div class="avatar" id="userAvatar">A</div>
+        <div class="who"><b id="userName">Loading...</b><small id="userEmail"></small></div>
+        <button id="logoutBtn" title="Log out">Log out</button>
+    </div>
+
+    <div class="side-note">
+        <b>✦ Small steps add up.</b>
+        <p id="sideTip">Make your money moves count.</p>
+    </div>
+    <a href="/" class="side-back">← Back to home page</a>
+</aside>
+
+<main>
+    <header class="topbar">
+        <button id="menuBtn">☰</button>
+        <span class="crumb">Ally &nbsp;/&nbsp; <b id="crumb">Overview</b></span>
+        <div class="top-right">
+            <span id="todayDate"></span>
+            <button id="themeBtn" title="Switch theme">🌙</button>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section class="page active" id="overview">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">YOUR MONEY CHECK-IN</small>
+                    <h1><span id="greeting">Good to see you</span><em>.</em></h1>
+                    <p>Here's how your money is doing this month.</p>
+                </div>
+                <button class="btn primary" onclick="openModal('transaction')">＋ Add transaction</button>
+            </div>
+
+            <div class="stat-grid">
+                <article class="stat dark">
+                    <small>Balance this month</small>
+                    <h2 id="balance">₹0</h2>
+                    <p>Income minus expenses</p>
+                    <span class="stat-icon">💰</span>
+                </article>
+                <article class="stat">
+                    <small>Income</small>
+                    <h2 id="income">₹0</h2>
+                    <p>Money that came in</p>
+                    <span class="stat-icon">📥</span>
+                </article>
+                <article class="stat">
+                    <small>Expenses</small>
+                    <h2 id="expenses">₹0</h2>
+                    <p>Money that went out</p>
+                    <span class="stat-icon">📤</span>
+                </article>
+                <article class="stat">
+                    <small>Budget left</small>
+                    <h2 id="left">₹0</h2>
+                    <p>Across all category budgets</p>
+                    <span class="stat-icon">🎯</span>
+                </article>
+            </div>
+
+            <div class="quick-grid">
+                <button class="quick" onclick="openModal('transaction')"><i>💸</i><b>Log a transaction</b><span>Income or expense</span></button>
+                <button class="quick" onclick="openModal('budget')"><i>🎯</i><b>Set a budget</b><span>Limit a category</span></button>
+                <button class="quick" onclick="openModal('goal')"><i>🌟</i><b>New savings goal</b><span>Plan something big</span></button>
+                <button class="quick" onclick="openModal('reminder')"><i>🔔</i><b>Add a bill reminder</b><span>Never pay late</span></button>
+            </div>
+
+            <div class="grid-wide">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Income vs expenses</h3><p>Your last six months</p></div>
+                        <span class="tag">6 months</span>
+                    </div>
+                    <div class="chart-box"><canvas id="trendChart"></canvas></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Spending overview</h3><p>Where your money went</p></div>
+                        <span class="tag">This month</span>
+                    </div>
+                    <div class="chart-box donut-box">
+                        <canvas id="donutChart"></canvas>
+                        <b id="donutTotal">₹0</b>
+                    </div>
+                    <div id="legend" class="legend"></div>
+                </article>
+            </div>
+
+            <div class="grid-3">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Budget progress</h3><p>Keep spending in check</p></div>
+                        <button class="link" onclick="showPage('budgets')">See all ↗</button>
+                    </div>
+                    <div id="budgetPreview" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Recent activity</h3><p>Your latest money moves</p></div>
+                        <button class="link" onclick="showPage('transactions')">View all ↗</button>
+                    </div>
+                    <div id="recent" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Coming up</h3><p>Bills that need you</p></div>
+                        <button class="link" onclick="showPage('reminders')">View all ↗</button>
+                    </div>
+                    <div id="upcoming" class="list"></div>
+                </article>
+            </div>
+
+            <div class="grid-wide flip">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Savings goals</h3><p>A little closer every day</p></div>
+                        <button class="link" onclick="showPage('goals')">View all ↗</button>
+                    </div>
+                    <div id="goalPreview" class="list"></div>
+                    <button class="btn soft wide-btn" onclick="openModal('goal')">＋ Create a savings goal</button>
+                </article>
+                <article class="panel health">
+                    <div class="panel-head">
+                        <div><h3>Financial health</h3><p>Ally's quick check-up</p></div>
+                    </div>
+                    <div class="health-ring" id="healthRing"><b id="healthScore">0</b></div>
+                    <h4 id="healthLabel">Getting started</h4>
+                    <p id="healthText">Add some transactions so Ally can score your month.</p>
+                </article>
+            </div>
+
+            <article class="panel">
+                <div class="panel-head">
+                    <div><h3>Ally insights</h3><p>Worked out from your own numbers</p></div>
+                    <span class="tag">Live</span>
+                </div>
+                <div id="insights" class="list"></div>
+            </article>
+        </section>
+
+        <section class="page" id="transactions">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">YOUR MONEY</small>
+                    <h1>Transactions<em>.</em></h1>
+                    <p>Every rupee, accounted for.</p>
+                </div>
+                <div class="head-buttons">
+                    <button class="btn soft" onclick="exportCsv()">⬇ Export CSV</button>
+                    <button class="btn primary" onclick="openModal('transaction')">＋ Add transaction</button>
+                </div>
+            </div>
+
+            <div class="mini-stats">
+                <div><small>Showing</small><b id="txCount">0</b></div>
+                <div><small>Money in</small><b id="txIn" class="positive">₹0</b></div>
+                <div><small>Money out</small><b id="txOut">₹0</b></div>
+            </div>
+
+            <div class="grid-wide">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Spending report</h3><p>Where this month's money went</p></div>
+                        <span class="tag" id="reportTag">This month</span>
+                    </div>
+                    <div class="fact-grid">
+                        <div><small>Average per day</small><b id="repAverage">₹0</b></div>
+                        <div><small>Projected month-end</small><b id="repProjected">₹0</b></div>
+                        <div><small>Vs same days last month</small><b id="repChange">–</b></div>
+                        <div><small>Savings rate</small><b id="repSavings">0%</b></div>
+                    </div>
+                    <div id="categoryReport" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Biggest expenses</h3><p>Top 5 this month</p></div>
+                    </div>
+                    <div id="topExpenses" class="list"></div>
+                </article>
+            </div>
+
+            <article class="panel">
+                <div class="filters">
+                    <input id="searchBox" placeholder="🔍  Search by title..." oninput="renderTransactions()">
+                    <select id="typeFilter" onchange="renderTransactions()">
+                        <option value="">All types</option>
+                        <option value="INCOME">Income</option>
+                        <option value="EXPENSE">Expense</option>
+                    </select>
+                    <select id="categoryFilter" onchange="renderTransactions()"></select>
+                </div>
+                <div id="allTransactions" class="list"></div>
+            </article>
+        </section>
+
+        <section class="page" id="budgets">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">YOUR MONEY</small>
+                    <h1>Monthly budgets<em>.</em></h1>
+                    <p>Give every category a thoughtful limit.</p>
+                </div>
+                <div class="head-buttons">
+                    <button class="btn soft" onclick="copyBudgets()">⧉ Copy last month</button>
+                    <button class="btn primary" onclick="openModal('budget')">＋ Set a budget</button>
+                </div>
+            </div>
+            <div class="mini-stats">
+                <div><small>Budgeted</small><b id="budgetTotal">₹0</b></div>
+                <div><small>Spent</small><b id="budgetSpent">₹0</b></div>
+                <div><small>Remaining</small><b id="budgetRemain" class="positive">₹0</b></div>
+            </div>
+            <div id="allBudgets" class="cards"></div>
+        </section>
+
+        <section class="page" id="goals">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">SAVE &amp; PLAN</small>
+                    <h1>Savings &amp; wishlist<em>.</em></h1>
+                    <p>Make room for the things that matter.</p>
+                </div>
+                <button class="btn primary" onclick="openModal('goal')">＋ New goal</button>
+            </div>
+            <div class="banner">
+                <div>
+                    <small>YOUR FUTURE, FUNDED</small>
+                    <h2>Big plans. Smaller steps.</h2>
+                    <p>Turn a wish into a savings plan with a target and a deadline.</p>
+                </div>
+                <div class="banner-num"><b id="goalsSaved">₹0</b><span>saved across all goals</span></div>
+            </div>
+            <div id="allGoals" class="cards"></div>
+        </section>
+
+        <section class="page" id="afford">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">SAVE &amp; PLAN</small>
+                    <h1>Can I afford it?<em>.</em></h1>
+                    <p>Pause, calculate, then decide.</p>
+                </div>
+                <button class="btn soft" onclick="fillAffordFromAlly()">✦ Use my Ally numbers</button>
+            </div>
+            <div class="grid-even">
+                <article class="panel form-panel">
+                    <h3>Purchase check</h3>
+                    <label>What are you buying?<input id="buyName" placeholder="New headphones"></label>
+                    <label>Product price (₹)<input id="price" type="number" min="0"></label>
+                    <label>Available balance (₹)<input id="available" type="number" min="0"></label>
+                    <label>Monthly income (₹)<input id="monthlyIncome" type="number" min="0"></label>
+                    <label>Existing savings commitments (₹)<input id="commit" type="number" min="0" value="0"></label>
+                    <button class="btn primary wide-btn" onclick="checkAfford()">Check affordability ↗</button>
+                </article>
+                <article class="panel result" id="affordResult">
+                    <span class="result-emoji">🤔</span>
+                    <h3>Your purchase, in perspective.</h3>
+                    <p>Fill in the details and Ally will tell you whether this purchase fits comfortably.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="page" id="groups">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">TOGETHER</small>
+                    <h1>Group expenses<em>.</em></h1>
+                    <p>Shared plans, clearer balances.</p>
+                </div>
+                <button class="btn primary" onclick="openModal('group')">＋ New group</button>
+            </div>
+            <div id="allGroups" class="cards two"></div>
+        </section>
+
+        <section class="page" id="lending">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">TOGETHER</small>
+                    <h1>Lending &amp; borrowing<em>.</em></h1>
+                    <p>Keep tabs on money between people.</p>
+                </div>
+                <button class="btn primary" onclick="openModal('lending')">＋ New record</button>
+            </div>
+            <div class="mini-stats">
+                <div><small>People owe you</small><b id="lentTotal" class="positive">₹0</b></div>
+                <div><small>You owe</small><b id="borrowedTotal">₹0</b></div>
+                <div><small>Pending records</small><b id="pendingCount">0</b></div>
+            </div>
+            <div class="fact-grid three">
+                <div><small>Net position</small><b id="lendNet">₹0</b><span id="lendNetText"></span></div>
+                <div><small>Overdue</small><b id="lendOverdue">0</b><span id="lendOverdueText"></span></div>
+                <div><small>Owes you the most</small><b id="lendDebtor">–</b><span>Still to pay back</span></div>
+            </div>
+            <div class="grid-even">
+                <article class="panel"><h3>💚 Money you lent</h3><div id="lentList" class="list"></div></article>
+                <article class="panel"><h3>🧡 Money you borrowed</h3><div id="borrowedList" class="list"></div></article>
+            </div>
+        </section>
+
+        <section class="page" id="subscriptions">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">STAY ON TRACK</small>
+                    <h1>Subscriptions<em>.</em></h1>
+                    <p>Know what renews, and when.</p>
+                </div>
+                <button class="btn primary" onclick="openModal('subscription')">＋ Add subscription</button>
+            </div>
+            <div class="mini-stats">
+                <div><small>Per month</small><b id="subMonthly">₹0</b></div>
+                <div><small>Per year</small><b id="subYearly">₹0</b></div>
+                <div><small>Active</small><b id="subActive">0</b></div>
+            </div>
+            <div class="grid-even" style="margin-bottom:22px">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Cost by category</h3><p id="subCostliest">Active subscriptions, per month</p></div>
+                    </div>
+                    <div id="subCategories" class="list"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><h3>Renewing soon</h3><p id="subRenewTotal">Next 30 days</p></div>
+                    </div>
+                    <div id="subRenewing" class="list"></div>
+                </article>
+            </div>
+            <div id="allSubs" class="cards"></div>
+        </section>
+
+        <section class="page" id="reminders">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">STAY ON TRACK</small>
+                    <h1>Bill reminders<em>.</em></h1>
+                    <p>A little reminder can save a late fee.</p>
+                </div>
+                <button class="btn primary" onclick="openModal('reminder')">＋ Add reminder</button>
+            </div>
+            <div class="grid-3">
+                <article class="panel"><h3>🚨 Overdue</h3><div id="overdueList" class="list"></div></article>
+                <article class="panel"><h3>⏳ Upcoming</h3><div id="upcomingList" class="list"></div></article>
+                <article class="panel"><h3>✅ Paid</h3><div id="paidList" class="list"></div></article>
+            </div>
+        </section>
+
+        <section class="page" id="challenges">
+            <div class="page-head">
+                <div>
+                    <small class="eyebrow">STAY ON TRACK</small>
+                    <h1>Savings challenges<em>.</em></h1>
+                    <p>Make good money habits feel rewarding.</p>
+                </div>
+                <button class="btn primary" onclick="openModal('challenge')">＋ Custom challenge</button>
+            </div>
+            <h3 class="section-title">Quick start</h3>
+            <div class="cards">
+                <button class="quick" onclick="startChallenge('30-Day Saver', 5000, 30)"><i>🗓️</i><b>30-Day Saver</b><span>Build a ₹5,000 cushion</span></button>
+                <button class="quick" onclick="startChallenge('No-spend weekend', 1000, 3)"><i>🚫</i><b>No-spend weekend</b><span>Save ₹1,000 in 3 days</span></button>
+                <button class="quick" onclick="startChallenge('Weekly food budget', 1500, 7)"><i>🥗</i><b>Weekly food budget</b><span>Keep ₹1,500 aside this week</span></button>
+            </div>
+            <h3 class="section-title">Your challenges</h3>
+            <div id="allChallenges" class="cards"></div>
+        </section>
+
+    </div>
+</main>
+
+<div class="overlay" id="overlay">
+    <form class="modal" id="form">
+        <button type="button" class="close" onclick="closeModal()">×</button>
+        <small class="eyebrow">ALLY WORKSPACE</small>
+        <h2 id="modalTitle">Add transaction</h2>
+        <div id="fields"></div>
+        <button class="btn primary wide-btn">Save to Ally ↗</button>
+    </form>
+</div>
+
+<div id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
